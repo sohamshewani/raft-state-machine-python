@@ -1,0 +1,19 @@
+import unittest
+
+from raft_state_machine_python.raft import Raft
+from raft_state_machine_python.state_machine import StateMachine
+
+
+class TestRaft(unittest.TestCase):
+    def test_election(self):
+        raft = Raft()
+        self.assertTrue(raft.start_election())
+
+    def test_apply_command(self):
+        state_machine = StateMachine()
+        raft = Raft(state_machine=state_machine)
+        raft.apply_command('test_command')
+        self.assertEqual(state_machine.commands, ['test_command'])
+
+if __name__ == '__main__':
+    unittest.main()
